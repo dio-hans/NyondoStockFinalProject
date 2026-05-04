@@ -148,8 +148,8 @@ Duration: 2 days
 - [x] Add apps to INSTALLED_APPS
 - [x] Create initial models
 - [x] Run migrations
-- [ ] Register models in admin
-- [ ] Create superuser
+- [x] Register models in admin
+- [x] Create superuser
 - [ ] Test admin panel
 
 ## Goal
@@ -161,8 +161,8 @@ Making the Backend structure ready.
 Duration: 3 days
 
 ## Tasks
-- [ ] Create Category model
-- [ ] Create Product model
+- [x] Create Category model
+- [x] Create Product model
 - [ ] Create StockEntry model
 - [ ] Create inventory URLs
 - [ ] Create inventory views
