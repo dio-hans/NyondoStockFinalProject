@@ -1,20 +1,42 @@
 from django.db import models
 from inventory.models import Product
+from django.utils import timezone
 
 # code goes here
 class Supplier(models.Model):
 
-    name = models.CharField(max_length=100)
+    name = models.CharField(
+        max_length=150
+    )
 
-    phone = models.CharField(max_length=20)
+    phone_number = models.CharField(
+        max_length=20
+    )
 
-    email = models.EmailField(blank=True)
+    email = models.EmailField(
+        blank=True
+    )
 
-    address = models.TextField()
+    address = models.TextField(
+        blank=True
+    )
 
     contact_person = models.CharField(
         max_length=100,
         blank=True
+    )
+
+    is_active = models.BooleanField(
+        default=True
+    )
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
     )
 
     def __str__(self):
@@ -23,10 +45,14 @@ class Supplier(models.Model):
 
 class PurchaseOrder(models.Model):
 
-    STATUS_CHOICES = [
-        ('PENDING', 'Pending'),
-        ('RECEIVED', 'Received'),
-        ('CANCELLED', 'Cancelled'),
+    PAYMENT_STATUS = [
+    
+        ('PAID', 'Paid'),
+
+        ('PARTIAL', 'Partial'),
+
+        ('PENDING', 'pending')
+
     ]
 
     supplier = models.ForeignKey(
@@ -34,34 +60,51 @@ class PurchaseOrder(models.Model):
         on_delete=models.CASCADE
     )
 
-    order_date = models.DateTimeField(
-        auto_now_add=True
-    )
-
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default='PENDING'
+    invoice_number = models.CharField(
+        max_length=100,
+        unique=True
     )
 
     total_amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=2
+    )
+
+    amount_paid = models.DecimalField(
         max_digits=12,
         decimal_places=2,
         default=0
     )
 
-    is_credit = models.BooleanField(default=False)
+    balance = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
+    payment_status = models.CharField(
+        max_length=20,
+        choices=PAYMENT_STATUS,
+        default='UNPAID'
+    )
+
+    notes = models.TextField(
+        blank=True
+    )
+
+    created_at = models.DateTimeField(default=timezone.now)
+    
 
     def __str__(self):
-        return f"PO-{self.id}"
+
+        return self.invoice_number
 
 
-class PurchaseOrderItem(models.Model):
+class PurchaseItem(models.Model):
 
     purchase_order = models.ForeignKey(
         PurchaseOrder,
-        on_delete=models.CASCADE,
-        related_name='items'
+        on_delete=models.CASCADE
     )
 
     product = models.ForeignKey(
@@ -69,10 +112,10 @@ class PurchaseOrderItem(models.Model):
         on_delete=models.CASCADE
     )
 
-    quantity = models.IntegerField()
+    quantity = models.PositiveIntegerField()
 
     unit_cost = models.DecimalField(
-        max_digits=10,
+        max_digits=12,
         decimal_places=2
     )
 
@@ -82,6 +125,7 @@ class PurchaseOrderItem(models.Model):
     )
 
     def __str__(self):
+
         return self.product.name
 
 

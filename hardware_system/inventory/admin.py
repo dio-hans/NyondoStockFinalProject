@@ -4,12 +4,10 @@ from .models import (
     Category,
     Product,
     Location,
-    Inventory,
-    StockTransaction
+    StockMovement
 )
 
 admin.site.register(Category)
 admin.site.register(Product)
 admin.site.register(Location)
-admin.site.register(Inventory)
-admin.site.register(StockTransaction)
+admin.site.register(StockMovement)
