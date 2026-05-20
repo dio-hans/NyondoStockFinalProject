@@ -13,6 +13,10 @@ class Category(models.Model):
         blank=True
     )
 
+    class Meta:
+
+        verbose_name_plural = "Categories"
+
     def __str__(self):
         return self.name
 

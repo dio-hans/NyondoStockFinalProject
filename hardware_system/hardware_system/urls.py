@@ -15,8 +15,23 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from django.shortcuts import redirect
 
 urlpatterns = [
+  # Admin Interface Access
     path('admin/', admin.site.urls),
+    
+    # Root URL redirects straight to login page
+    path('', lambda request: redirect('user_login', permanent=False)),
+    
+    # Core Application Modules Included
+    path('inventory/', include('inventory.urls')),
+    path('sales/', include('sales.urls')),
+    path('procurement/', include('procurement.urls')),
+    path('schemes/', include('schemes.urls')),
+    path('reports/', include('reports.urls')),
+    path('', include('users.urls')),
+    path('dashboard/', include('reports.urls')),
 ]
+

@@ -85,7 +85,7 @@ class PurchaseOrder(models.Model):
     payment_status = models.CharField(
         max_length=20,
         choices=PAYMENT_STATUS,
-        default='UNPAID'
+        default='PENDING'
     )
 
     notes = models.TextField(

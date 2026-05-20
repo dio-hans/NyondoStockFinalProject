@@ -1,3 +1,15 @@
+# Your remaining important work should be:
+
+- reports,
+- dashboards,
+- authentication,
+- templates,
+- analytics,
+- charts,
+- validations,
+- UI/UX
+
+
 # NYONDO Hardware System — Scrum Plan
 
 ## Project Goal
